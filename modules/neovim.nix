@@ -5,12 +5,6 @@ let
   hasCopilotSecret = builtins.pathExists copilotSecretFile;
 in
 {
-  # git-conflict.nvim is marked unfree in nixpkgs. Keep the exception
-  # scoped to this plugin instead of enabling all unfree packages.
-  nixpkgs.config.allowUnfreePackages = [
-    "git-conflict.nvim"
-  ];
-
   programs.nixvim = {
     enable = lib.mkDefault true;
     defaultEditor = lib.mkDefault true;
