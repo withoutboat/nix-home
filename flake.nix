@@ -38,7 +38,7 @@
     in
     {
       homeModules = {
-        default = { username, ... }: {
+        default = { username, lib, ... }: {
           imports = [
             sops-nix.homeManagerModules.sops
             nix-hyprland.homeManagerModules.default
