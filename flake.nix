@@ -7,7 +7,9 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-bin.url = "github:withoutboat/nix-bin";
     nix-bin.inputs.nixpkgs.follows = "nixpkgs";
+    nix-bin.inputs.nixpkgs.follows = "nixpkgs";
     nix-hyprland.url = "github:withoutboat/nix-hyprland";
+    nix-hyprland.inputs.nixpkgs.follows = "nixpkgs";
     nix-ks3-infra.url = "github:withoutboat/nix-ks3-infra";
     nix-ks3-infra.inputs.nixpkgs.follows = "nixpkgs";
     nix-neovim.url = "github:withoutboat/nix-neovim";
