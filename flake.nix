@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-bin.url = "github:withoutboat/nix-bin";
@@ -30,6 +34,7 @@
       nix-hyprland,
       nix-ks3-infra,
       nix-neovim,
+      nur,
       sops-nix,
       stylix,
       ...
@@ -37,11 +42,21 @@
     let
       vialDaemonModule = import ./modules/vial-daemon.nix { inherit nix-bin; };
       projectsModule = import ./modules/projects.nix { inherit nix-bin; };
+      homeNixpkgsModule = { ... }: {
+        nixpkgs.overlays = [ nur.overlays.default ];
+      };
     in
     {
+      # NixOS-side integration settings belong to nix-home so consumers do
+      # not need to duplicate Home Manager package-set policy in their core.
+      nixosModules.home-manager = { lib, ... }: {
+        home-manager.useGlobalPkgs = lib.mkForce false;
+      };
+
       homeModules = {
         default = { username, ... }: {
           imports = [
+            homeNixpkgsModule
             sops-nix.homeManagerModules.sops
             nix-hyprland.homeManagerModules.default
             nix-ks3-infra.homeManagerModules.default
