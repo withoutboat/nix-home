@@ -11,7 +11,6 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-bin.url = "github:withoutboat/nix-bin";
     nix-bin.inputs.nixpkgs.follows = "nixpkgs";
-    nix-bin.inputs.nixpkgs.follows = "nixpkgs";
     nix-hyprland.url = "github:withoutboat/nix-hyprland";
     nix-hyprland.inputs.nixpkgs.follows = "nixpkgs";
     nix-ks3-infra.url = "github:withoutboat/nix-ks3-infra";
@@ -30,6 +29,7 @@
   outputs =
     {
       self,
+      home-manager,
       nix-bin,
       nix-hyprland,
       nix-ks3-infra,
@@ -47,10 +47,11 @@
       };
     in
     {
-      # NixOS-side integration settings belong to nix-home so consumers do
-      # not need to duplicate Home Manager package-set policy in their core.
-      nixosModules.home-manager = { lib, ... }: {
-        home-manager.useGlobalPkgs = lib.mkForce false;
+      # Keep the NixOS integration policy next to the Home Manager
+      # configuration. Importing this module also enables Home Manager.
+      nixosModules.home-manager = {
+        imports = [ home-manager.nixosModules.home-manager ];
+        home-manager.useGlobalPkgs = false;
       };
 
       homeModules = {
