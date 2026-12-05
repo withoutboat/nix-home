@@ -41,7 +41,13 @@
       vialDaemonModule = import ./modules/vial-daemon.nix { inherit nix-bin; };
       projectsModule = import ./modules/projects.nix { inherit nix-bin; };
       homeNixpkgsModule = { ... }: {
-        nixpkgs.overlays = [ nur.overlays.default ];
+        nixpkgs = {
+          overlays = [ nur.overlays.default ];
+
+          # Zoom is proprietary; keep the Home Manager package set restricted
+          # to free software except for this explicitly approved package.
+          config.allowUnfreePackages = [ "zoom" ];
+        };
       };
     in
     {
