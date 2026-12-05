@@ -9,7 +9,6 @@
     nur.inputs.nixpkgs.follows = "nixpkgs";
     nix-bin.url = "github:withoutboat/nix-bin";
     nix-bin.inputs.nixpkgs.follows = "nixpkgs";
-    nix-bin.inputs.nixpkgs.follows = "nixpkgs";
     nix-hyprland.url = "github:withoutboat/nix-hyprland";
     nix-hyprland.inputs.nixpkgs.follows = "nixpkgs";
     nix-ks3-infra.url = "github:withoutboat/nix-ks3-infra";
@@ -41,25 +40,22 @@
     let
       vialDaemonModule = import ./modules/vial-daemon.nix { inherit nix-bin; };
       projectsModule = import ./modules/projects.nix { inherit nix-bin; };
+      homeNixpkgsModule = { ... }: {
+        nixpkgs.overlays = [ nur.overlays.default ];
+      };
     in
     {
       # NixOS integration for consumers that use this flake as their Home
-      # Manager configuration. Keep the package set independent from NixOS
-      # pkgs while using the same Nixpkgs input and NUR overlay.
-      nixosModules.home-manager = { lib, ... }: {
+      # Manager configuration. The package-set policy lives in nix-home.
+      nixosModules.home-manager = {
         imports = [ home-manager.nixosModules.home-manager ];
-
-        home-manager.useGlobalPkgs = lib.mkForce false;
-        home-manager.sharedModules = [
-          ({ ... }: {
-            nixpkgs.overlays = [ nur.overlays.default ];
-          })
-        ];
+        home-manager.useGlobalPkgs = false;
       };
 
       homeModules = {
         default = { username, ... }: {
           imports = [
+            homeNixpkgsModule
             sops-nix.homeManagerModules.sops
             nix-hyprland.homeManagerModules.default
             nix-ks3-infra.homeManagerModules.default
