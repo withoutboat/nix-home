@@ -40,17 +40,13 @@
     let
       vialDaemonModule = import ./modules/vial-daemon.nix { inherit nix-bin; };
       projectsModule = import ./modules/projects.nix { inherit nix-bin; };
-      homeNixpkgsModule = { lib, ... }: {
+      homeNixpkgsModule = { ... }: {
         nixpkgs = {
           overlays = [ nur.overlays.default ];
 
-          # Keep the independent Home Manager package set restricted to
-          # explicitly approved proprietary applications.
-          config.allowUnfreePredicate = pkg:
-            builtins.elem (lib.getName pkg) [
-              "slack"
-              "zoom"
-            ];
+          # Home Manager owns an independent package set, so allow
+          # proprietary applications there without changing NixOS policy.
+          config.allowUnfree = true;
         };
       };
     in
