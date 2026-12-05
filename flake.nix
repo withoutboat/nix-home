@@ -69,6 +69,12 @@
           home.homeDirectory = "/home/${username}";
           home.stateVersion = "26.11";
 
+          # nix-hyprland supplies the portal package built from the same
+          # Hyprland flake input. Do not let Home Manager replace it with
+          # pkgs.xdg-desktop-portal-hyprland and override it with an
+          # incompatible `hyprland` argument.
+          wayland.windowManager.hyprland.portalPackage = lib.mkDefault null;
+
           programs.home-manager.enable = true;
         };
 
