@@ -5,6 +5,8 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    nur.url = "github:nix-community/NUR";
+    nur.inputs.nixpkgs.follows = "nixpkgs";
     nix-bin.url = "github:withoutboat/nix-bin";
     nix-bin.inputs.nixpkgs.follows = "nixpkgs";
     nix-bin.inputs.nixpkgs.follows = "nixpkgs";
@@ -26,6 +28,8 @@
   outputs =
     {
       self,
+      home-manager,
+      nur,
       nix-bin,
       nix-hyprland,
       nix-ks3-infra,
@@ -39,6 +43,20 @@
       projectsModule = import ./modules/projects.nix { inherit nix-bin; };
     in
     {
+      # NixOS integration for consumers that use this flake as their Home
+      # Manager configuration. Keep the package set independent from NixOS
+      # pkgs while using the same Nixpkgs input and NUR overlay.
+      nixosModules.home-manager = { lib, ... }: {
+        imports = [ home-manager.nixosModules.home-manager ];
+
+        home-manager.useGlobalPkgs = lib.mkForce false;
+        home-manager.sharedModules = [
+          ({ ... }: {
+            nixpkgs.overlays = [ nur.overlays.default ];
+          })
+        ];
+      };
+
       homeModules = {
         default = { username, ... }: {
           imports = [
