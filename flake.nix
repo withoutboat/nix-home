@@ -19,25 +19,13 @@
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs =
-    {
-      self,
-      home-manager,
-      nur,
-      nix-bin,
-      nix-hyprland,
-      nix-ks3-infra,
-      nix-neovim,
-      sops-nix,
-      ...
-    }:
+  outputs = { self, home-manager, nur, nix-bin, nix-hyprland, nix-ks3-infra, nix-neovim, sops-nix, ... }:
     let
       vialDaemonModule = import ./modules/vial-daemon.nix { inherit nix-bin; };
       projectsModule = import ./modules/projects.nix { inherit nix-bin; };
       homeNixpkgsModule = { ... }: {
         nixpkgs = {
           overlays = [ nur.overlays.default ];
-
           # Home Manager owns an independent package set, so allow
           # proprietary applications there without changing NixOS policy.
           config.allowUnfree = true;
@@ -52,15 +40,7 @@
 
       homeModules.default = import ./modules/default.nix {
         nixOs = import ./modules/nix-os.nix {
-          inherit
-            homeNixpkgsModule
-            sops-nix
-            nix-hyprland
-            nix-ks3-infra
-            nix-neovim
-            projectsModule
-            vialDaemonModule
-            ;
+          inherit homeNixpkgsModule sops-nix nix-bin nix-hyprland nix-ks3-infra nix-neovim projectsModule vialDaemonModule;
         };
       };
     };
