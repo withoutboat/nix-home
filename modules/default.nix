@@ -1,0 +1,4 @@
+{ nixOs }:
+{
+  imports = [ nixOs ];
+}
