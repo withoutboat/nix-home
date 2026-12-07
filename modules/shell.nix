@@ -71,6 +71,10 @@ lib.mkMerge [
       pkgs.usbutils
       vitaly
       pkgs.jq
+      pkgs.fzf
+      pkgs.bat
+      pkgs.ripgrep
+      pkgs.shell-gpt
     ];
 
     programs.zsh = {
