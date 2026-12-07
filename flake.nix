@@ -128,9 +128,23 @@
           ];
         };
 
+        sops = {
+          imports = [
+            sops-nix.homeManagerModules.sops
+            ./modules/sops.nix
+          ];
+        };
+
+        ssh = {
+          imports = [
+            ./modules/ssh.nix
+          ];
+        };
+
         theme = {
           imports = [
             ./modules/config.nix
+            nix-hyprland.homeManagerModules.stylix
             nix-hyprland.homeManagerModules.theme
           ];
         };
