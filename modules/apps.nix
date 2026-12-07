@@ -85,20 +85,39 @@ let
       exec ${pkgs.slack}/bin/slack --proxy-server=socks5://127.0.0.1:25344 "$@"
       EOF
       chmod 755 $out/bin/slack
+
+      mkdir -p $out/share/applications
+      rm -f $out/share/applications/slack.desktop
+      cp -L ${pkgs.slack}/share/applications/slack.desktop $out/share/applications/slack.desktop
+      substituteInPlace $out/share/applications/slack.desktop \
+        --replace-fail "${pkgs.slack}/bin/slack" "$out/bin/slack"
     '';
+    meta.priority = 1;
   };
 
   telegram-proxied = pkgs.symlinkJoin {
     name = "telegram-desktop-proxied";
     paths = [ pkgs.telegram-desktop ];
     postBuild = ''
-      rm -f $out/bin/telegram-desktop
-      cat > $out/bin/telegram-desktop <<'EOF'
+      mkdir -p $out/bin
+      for name in telegram-desktop Telegram; do
+        cat > "$out/bin/$name" <<'EOF'
       #!${pkgs.runtimeShell}
-      exec ${pkgs.proxychains-ng}/bin/proxychains4 -f ${proxychainsConfig} ${pkgs.telegram-desktop}/bin/telegram-desktop "$@"
+      exec ${pkgs.proxychains-ng}/bin/proxychains4 -f ${proxychainsConfig} ${pkgs.telegram-desktop}/bin/Telegram "$@"
       EOF
-      chmod 755 $out/bin/telegram-desktop
+        chmod 755 "$out/bin/$name"
+      done
+
+      for desktop in $out/share/applications/*.desktop; do
+        [ -e "$desktop" ] || continue
+        cp -L "$desktop" "$desktop.tmp"
+        rm -f "$desktop"
+        sed "s#^Exec=.*#Exec=$out/bin/telegram-desktop %u#" "$desktop.tmp" > "$desktop"
+        chmod 644 "$desktop"
+        rm -f "$desktop.tmp"
+      done
     '';
+    meta.priority = 1;
   };
 
   chromium-proxied = pkgs.symlinkJoin {
@@ -111,7 +130,17 @@ let
       exec ${pkgs.chromium}/bin/chromium --proxy-server=socks5://127.0.0.1:25344 "$@"
       EOF
       chmod 755 $out/bin/chromium
+
+      for desktop in $out/share/applications/*.desktop; do
+        [ -e "$desktop" ] || continue
+        cp -L "$desktop" "$desktop.tmp"
+        rm -f "$desktop"
+        sed "s#^Exec=.*#Exec=$out/bin/chromium %U#" "$desktop.tmp" > "$desktop"
+        chmod 644 "$desktop"
+        rm -f "$desktop.tmp"
+      done
     '';
+    meta.priority = 1;
   };
 in
 {
