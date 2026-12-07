@@ -131,9 +131,5 @@ EOF
         grant_to_dirs "$HOME/.config/zellij/plugins/zjstatus.wasm"
       '';
     }
-    (lib.optionalAttrs (options ? stylix) {
-      stylix.targets.zellij.enable = lib.mkDefault true;
-      programs.zellij.settings.theme = lib.mkDefault "default";
-    })
   ];
 }
