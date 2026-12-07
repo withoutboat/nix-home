@@ -1,10 +1,8 @@
 { lib, ... }:
 
 {
-    programs.ghostty = {
-      enable = lib.mkDefault true;
-      settings = {
-        working-directory = lib.mkDefault "~/nix";
-      };
-    };
+  programs.ghostty = {
+    enable = lib.mkDefault true;
+    settings.working-directory = lib.mkDefault "~/nix";
+  };
 }
