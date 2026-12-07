@@ -1,4 +1,4 @@
-{ config, lib, options, ... }:
+{ config, lib, options, pkgs, ... }:
 
 let
   rawSshSecrets = ../secrets/ssh.yml;
@@ -19,6 +19,7 @@ lib.mkMerge [
           IdentityFile = "~/.ssh/id_ed25519";
           IdentitiesOnly = true;
           IdentityAgent = "none";
+          ProxyCommand = "${pkgs.netcat-openbsd}/bin/nc -X 5 -x 127.0.0.1:25344 %h %p";
         };
       };
     };
