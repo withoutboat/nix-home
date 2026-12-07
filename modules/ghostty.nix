@@ -1,4 +1,4 @@
-{ lib, options, ... }:
+{ lib, ... }:
 
 lib.mkMerge [
   {
@@ -10,7 +10,4 @@ lib.mkMerge [
       };
     };
   }
-  (lib.optionalAttrs (options ? stylix) {
-    stylix.targets.ghostty.enable = lib.mkDefault true;
-  })
 ]
