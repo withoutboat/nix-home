@@ -1,6 +1,5 @@
 {
   lib,
-  options,
   pkgs,
   ...
 }:
@@ -165,10 +164,4 @@ lib.mkMerge [
       };
     };
   }
-  (lib.optionalAttrs (options ? stylix) {
-    stylix.targets = {
-      nushell.enable = lib.mkDefault true;
-      starship.enable = lib.mkDefault true;
-    };
-  })
 ]
