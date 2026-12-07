@@ -1,6 +1,5 @@
-{ pkgs, lib, ... }:
-lib.mkMerge [
-  {
+{ pkgs, ... }:
+{
     programs.firefox = {
       enable = true;
 
@@ -22,8 +21,6 @@ lib.mkMerge [
           "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
         };
 
-
       };
     };
-  }
-]
+}
