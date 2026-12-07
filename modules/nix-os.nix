@@ -1,4 +1,4 @@
-{ homeNixpkgsModule, sops-nix, nix-hyprland, nix-ks3-infra, nix-neovim, projectsModule, vialDaemonModule }:
+{ pkgs, homeNixpkgsModule, sops-nix, nix-hyprland, nix-ks3-infra, nix-neovim, projectsModule, vialDaemonModule, nix-bin }:
 { username, ... }:
 {
   imports = [
@@ -26,9 +26,12 @@
     vialDaemonModule
   ];
 
+  home.packages = [
+    nix-bin.packages.${pkgs.system}.scripts
+  ];
+
   home.username = username;
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.11";
-
   programs.home-manager.enable = true;
 }
