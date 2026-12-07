@@ -67,12 +67,59 @@ let
       github-copilot-desktop-unwrapped
     ];
   };
+  proxychainsConfig = pkgs.writeText "proxychains.conf" ''
+    strict_chain
+    proxy_dns
+
+    [ProxyList]
+    socks5 127.0.0.1 25344
+  '';
+
+  slack-proxied = pkgs.symlinkJoin {
+    name = "slack-proxied";
+    paths = [ pkgs.slack ];
+    postBuild = ''
+      rm -f $out/bin/slack
+      cat > $out/bin/slack <<'EOF'
+      #!${pkgs.runtimeShell}
+      exec ${pkgs.slack}/bin/slack --proxy-server=socks5://127.0.0.1:25344 "$@"
+      EOF
+      chmod 755 $out/bin/slack
+    '';
+  };
+
+  telegram-proxied = pkgs.symlinkJoin {
+    name = "telegram-desktop-proxied";
+    paths = [ pkgs.telegram-desktop ];
+    postBuild = ''
+      rm -f $out/bin/telegram-desktop
+      cat > $out/bin/telegram-desktop <<'EOF'
+      #!${pkgs.runtimeShell}
+      exec ${pkgs.proxychains-ng}/bin/proxychains4 -f ${proxychainsConfig} ${pkgs.telegram-desktop}/bin/telegram-desktop "$@"
+      EOF
+      chmod 755 $out/bin/telegram-desktop
+    '';
+  };
+
+  chromium-proxied = pkgs.symlinkJoin {
+    name = "chromium-proxied";
+    paths = [ pkgs.chromium ];
+    postBuild = ''
+      rm -f $out/bin/chromium
+      cat > $out/bin/chromium <<'EOF'
+      #!${pkgs.runtimeShell}
+      exec ${pkgs.chromium}/bin/chromium --proxy-server=socks5://127.0.0.1:25344 "$@"
+      EOF
+      chmod 755 $out/bin/chromium
+    '';
+  };
 in
 {
-  home.packages = with pkgs; [
-    telegram-desktop
-    zoom-us
-    slack
+  home.packages = [
+    telegram-proxied
+    pkgs.zoom-us
+    slack-proxied
+    chromium-proxied
     github-copilot-desktop
   ];
 

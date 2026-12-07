@@ -76,6 +76,17 @@ lib.mkMerge [
       pkgs.shell-gpt
     ];
 
+    home.sessionVariables = {
+      ALL_PROXY = "socks5h://127.0.0.1:25344";
+      all_proxy = "socks5h://127.0.0.1:25344";
+      HTTP_PROXY = "socks5h://127.0.0.1:25344";
+      HTTPS_PROXY = "socks5h://127.0.0.1:25344";
+      http_proxy = "socks5h://127.0.0.1:25344";
+      https_proxy = "socks5h://127.0.0.1:25344";
+      NO_PROXY = "localhost,127.0.0.1,::1";
+      no_proxy = "localhost,127.0.0.1,::1";
+    };
+
     programs.zsh = {
       enable = lib.mkDefault true;
       enableCompletion = lib.mkDefault true;
