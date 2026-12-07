@@ -87,6 +87,7 @@ let
       chmod 755 $out/bin/slack
 
       mkdir -p $out/share/applications
+      rm -f $out/share/applications/slack.desktop
       cp -L ${pkgs.slack}/share/applications/slack.desktop $out/share/applications/slack.desktop
       substituteInPlace $out/share/applications/slack.desktop \
         --replace-fail "${pkgs.slack}/bin/slack" "$out/bin/slack"
