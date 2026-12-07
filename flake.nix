@@ -17,11 +17,6 @@
     nix-neovim.inputs.nixpkgs.follows = "nixpkgs";
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
-    stylix = {
-      url = "github:danth/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
   };
 
   outputs =
@@ -34,7 +29,6 @@
       nix-ks3-infra,
       nix-neovim,
       sops-nix,
-      stylix,
       ...
     }:
     let
@@ -51,8 +45,6 @@
       };
     in
     {
-      # NixOS integration for consumers that use this flake as their Home
-      # Manager configuration. The package-set policy lives in nix-home.
       nixosModules.home-manager = {
         imports = [ home-manager.nixosModules.home-manager ];
         home-manager.useGlobalPkgs = false;
@@ -67,14 +59,12 @@
             nix-ks3-infra.homeManagerModules.default
             nix-neovim.homeManagerModules.default
             ./modules/config.nix
-            ./modules/theme.nix
             ./modules/firefox.nix
             ./modules/apps.nix
             ./modules/yubikey.nix
             ./modules/ks3.nix
             ./modules/neovim.nix
             projectsModule
-            ./modules/scripts.nix
             ./modules/shell.nix
             ./modules/sops.nix
             ./modules/ssh.nix
@@ -116,7 +106,7 @@
 
         scripts = {
           imports = [
-            ./modules/scripts.nix
+            nix-hyprland.homeManagerModules.theme-scripts
           ];
         };
 
@@ -132,29 +122,16 @@
           ];
         };
 
-        sops = {
-          imports = [
-            sops-nix.homeManagerModules.sops
-            ./modules/sops.nix
-          ];
-        };
-
-        ssh = {
-          imports = [
-            ./modules/ssh.nix
-          ];
-        };
-
         stylix = {
           imports = [
-            stylix.homeModules.stylix
+            nix-hyprland.homeManagerModules.stylix
           ];
         };
 
         theme = {
           imports = [
             ./modules/config.nix
-            ./modules/theme.nix
+            nix-hyprland.homeManagerModules.theme
           ];
         };
 
