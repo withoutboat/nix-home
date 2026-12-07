@@ -51,37 +51,18 @@
       };
 
       homeModules = {
-        default = { username, ... }: {
-          imports = [
-            homeNixpkgsModule
-            sops-nix.homeManagerModules.sops
-            nix-hyprland.homeManagerModules.default
-            nix-ks3-infra.homeManagerModules.default
-            nix-neovim.homeManagerModules.default
-            ./modules/config.nix
-            ./modules/firefox.nix
-            ./modules/apps.nix
-            ./modules/yubikey.nix
-            ./modules/ks3.nix
-            ./modules/neovim.nix
-            projectsModule
-            ./modules/shell.nix
-            ./modules/sops.nix
-            ./modules/ssh.nix
-            ./modules/zellij
-            ./modules/ghostty.nix
-            ./modules/go.nix
-            ./modules/rust.nix
-            ./modules/git.nix
-            ./modules/nodejs.nix
-            vialDaemonModule
-          ];
-
-          home.username = username;
-          home.homeDirectory = "/home/${username}";
-          home.stateVersion = "26.11";
-
-          programs.home-manager.enable = true;
+        default = import ./modules/default.nix {
+          nixOs = import ./modules/nix-os.nix {
+            inherit
+              homeNixpkgsModule
+              sops-nix
+              nix-hyprland
+              nix-ks3-infra
+              nix-neovim
+              projectsModule
+              vialDaemonModule
+              ;
+          };
         };
 
         ks3 = {
@@ -99,103 +80,26 @@
         };
 
         projects = {
-          imports = [
-            projectsModule
-          ];
+          imports = [ projectsModule ];
         };
 
-        scripts = {
-          imports = [
-            nix-hyprland.homeManagerModules.theme-scripts
-          ];
-        };
-
-        shell = {
-          imports = [
-            ./modules/shell.nix
-          ];
-        };
-
-        config = {
-          imports = [
-            ./modules/config.nix
-          ];
-        };
-
-        stylix = {
-          imports = [
-            nix-hyprland.homeManagerModules.stylix
-          ];
-        };
-
+        shell = { imports = [ ./modules/shell.nix ]; };
+        config = { imports = [ ./modules/config.nix ]; };
         sops = {
           imports = [
             sops-nix.homeManagerModules.sops
             ./modules/sops.nix
           ];
         };
-
-        ssh = {
-          imports = [
-            ./modules/ssh.nix
-          ];
-        };
-
-        theme = {
-          imports = [
-            ./modules/config.nix
-            nix-hyprland.homeManagerModules.stylix
-            nix-hyprland.homeManagerModules.theme
-          ];
-        };
-
-        zellij = {
-          imports = [
-            ./modules/zellij
-          ];
-        };
-
-        apps = {
-          imports = [
-            ./modules/apps.nix
-          ];
-        };
-
-        yubikey = {
-          imports = [
-            ./modules/yubikey.nix
-          ];
-        };
-
-        ghostty = {
-          imports = [
-            ./modules/ghostty.nix
-          ];
-        };
-
-        go = {
-          imports = [
-            ./modules/go.nix
-          ];
-        };
-
-        rust = {
-          imports = [
-            ./modules/rust.nix
-          ];
-        };
-
-        nodejs = {
-          imports = [
-            ./modules/nodejs.nix
-          ];
-        };
-
-        vial-daemon = {
-          imports = [
-            vialDaemonModule
-          ];
-        };
-      };
+        ssh = { imports = [ ./modules/ssh.nix ]; };
+        zellij = { imports = [ ./modules/zellij ]; };
+        apps = { imports = [ ./modules/apps.nix ]; };
+        yubikey = { imports = [ ./modules/yubikey.nix ]; };
+        ghostty = { imports = [ ./modules/ghostty.nix ]; };
+        go = { imports = [ ./modules/go.nix ]; };
+        rust = { imports = [ ./modules/rust.nix ]; };
+        nodejs = { imports = [ ./modules/nodejs.nix ]; };
+        vial-daemon = { imports = [ vialDaemonModule ]; };
+      };;
     };
 }
