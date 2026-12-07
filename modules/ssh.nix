@@ -13,14 +13,12 @@ lib.mkMerge [
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
-      settings = {
-        "github.com" = {
-          HostName = "github.com";
-          IdentityFile = "~/.ssh/id_ed25519";
-          IdentitiesOnly = true;
-          IdentityAgent = "none";
-          ProxyCommand = "${pkgs.netcat-openbsd}/bin/nc -X 5 -x 127.0.0.1:25344 %h %p";
-        };
+      matchBlocks."github.com" = {
+        hostname = "github.com";
+        identityFile = "~/.ssh/id_ed25519";
+        identitiesOnly = true;
+        identityAgent = "none";
+        proxyCommand = "${pkgs.netcat-openbsd}/bin/nc -X 5 -x 127.0.0.1:25344 %h %p";
       };
     };
   }
