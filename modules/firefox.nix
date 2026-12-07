@@ -1,4 +1,4 @@
-{ pkgs, lib, options, ... }:
+{ pkgs, lib, ... }:
 lib.mkMerge [
   {
     programs.firefox = {
@@ -106,7 +106,4 @@ lib.mkMerge [
       };
     };
   }
-  (lib.optionalAttrs (options ? stylix) {
-    stylix.targets.firefox.profileNames = [ "default" ];
-  })
 ]
