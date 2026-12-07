@@ -3,6 +3,14 @@
 let
   version = "1.1.19";
 
+  proxychainsConfig = pkgs.writeText "proxychains.conf" ''
+    strict_chain
+    proxy_dns
+
+    [ProxyList]
+    socks5 127.0.0.1 25344
+  '';
+
   github-copilot-desktop-unwrapped = pkgs.appimageTools.wrapType2 {
     pname = "github-copilot-unwrapped";
     inherit version;
@@ -29,7 +37,7 @@ let
     name = "github-copilot";
     desktopName = "GitHub Copilot";
     comment = "Tauri Copilot Application";
-    exec = "github-copilot %u";
+    exec = "github-copilot-proxy %u";
     icon = "github-copilot";
     terminal = false;
     startupWMClass = "github";
@@ -67,60 +75,40 @@ let
       github-copilot-desktop-unwrapped
     ];
   };
-  proxychainsConfig = pkgs.writeText "proxychains.conf" ''
-    strict_chain
-    proxy_dns
 
-    [ProxyList]
-    socks5 127.0.0.1 25344
+  firefox-proxy = pkgs.writeShellScriptBin "firefox-proxy" ''
+    exec ${pkgs.firefox}/bin/firefox "$@"
   '';
 
-  slack-proxied = pkgs.symlinkJoin {
-    name = "slack-proxied";
-    paths = [ pkgs.slack ];
-    postBuild = ''
-      rm -f $out/bin/slack
-      cat > $out/bin/slack <<'EOF'
-      #!${pkgs.runtimeShell}
-      exec ${pkgs.slack}/bin/slack --proxy-server=socks5://127.0.0.1:25344 "$@"
-      EOF
-      chmod 755 $out/bin/slack
-    '';
-  };
+  slack-proxy = pkgs.writeShellScriptBin "slack-proxy" ''
+    exec ${pkgs.slack}/bin/slack --proxy-server=socks5://127.0.0.1:25344 "$@"
+  '';
 
-  telegram-proxied = pkgs.symlinkJoin {
-    name = "telegram-desktop-proxied";
-    paths = [ pkgs.telegram-desktop ];
-    postBuild = ''
-      rm -f $out/bin/telegram-desktop
-      cat > $out/bin/telegram-desktop <<'EOF'
-      #!${pkgs.runtimeShell}
-      exec ${pkgs.proxychains-ng}/bin/proxychains4 -f ${proxychainsConfig} ${pkgs.telegram-desktop}/bin/telegram-desktop "$@"
-      EOF
-      chmod 755 $out/bin/telegram-desktop
-    '';
-  };
+  telegram-proxy = pkgs.writeShellScriptBin "telegram-proxy" ''
+    exec ${pkgs.proxychains-ng}/bin/proxychains4 -q -f ${proxychainsConfig} ${pkgs.telegram-desktop}/bin/telegram-desktop "$@"
+  '';
 
-  chromium-proxied = pkgs.symlinkJoin {
-    name = "chromium-proxied";
-    paths = [ pkgs.chromium ];
-    postBuild = ''
-      rm -f $out/bin/chromium
-      cat > $out/bin/chromium <<'EOF'
-      #!${pkgs.runtimeShell}
-      exec ${pkgs.chromium}/bin/chromium --proxy-server=socks5://127.0.0.1:25344 "$@"
-      EOF
-      chmod 755 $out/bin/chromium
-    '';
-  };
+  zoom-proxy = pkgs.writeShellScriptBin "zoom-proxy" ''
+    exec ${pkgs.proxychains-ng}/bin/proxychains4 -q -f ${proxychainsConfig} ${pkgs.zoom-us}/bin/zoom "$@"
+  '';
+
+  chromium-proxy = pkgs.writeShellScriptBin "chromium-proxy" ''
+    exec ${pkgs.chromium}/bin/chromium --proxy-server=socks5://127.0.0.1:25344 "$@"
+  '';
+
+  github-copilot-proxy = pkgs.writeShellScriptBin "github-copilot-proxy" ''
+    exec ${pkgs.proxychains-ng}/bin/proxychains4 -q -f ${proxychainsConfig} ${github-copilot-desktop}/bin/github-copilot "$@"
+  '';
 in
 {
   home.packages = [
-    telegram-proxied
-    pkgs.zoom-us
-    slack-proxied
-    chromium-proxied
+    firefox-proxy
+    slack-proxy
+    telegram-proxy
+    zoom-proxy
+    chromium-proxy
     github-copilot-desktop
+    github-copilot-proxy
   ];
 
   home.activation.copilotGitFix = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
