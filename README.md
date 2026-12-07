@@ -7,14 +7,14 @@
 - `homeModules.ks3` — standalone minimal K3s rootless service and Kubernetes tooling module (`programs.k3s-infra` / `services.k3s-infra`)
 - `homeModules.projects` — project and repository manager automating work/personal workspace cloning based on `secrets/projects.yml`
 - `homeModules.config` — user configuration options module (`lightTheme`, `darkTheme`)
-- `homeModules.scripts` — custom scripts module exporting `zellij-sessionizer`, `theme-set`, and `theme-toggle`
-- `homeModules.shell` — shell configuration with Zsh, Nushell, Starship prompt, Atuin unified shell history, keyboard tooling (`vitaly`), and Stylix theme integration
-- `homeModules.stylix` — standalone Stylix Home Manager module (only needed if Stylix is not enabled at the NixOS system level)
-- `homeModules.theme` — per-user Stylix theming module applying user-configured themes from the catalog (or falling back to system defaults)
-- `homeModules.ghostty` — Ghostty terminal configuration with 20% transparency (`background-opacity = 0.8`) and Stylix theming integration
-- `homeModules.zellij` — Zellij terminal workspace and session manager with Nushell default shell, centered floating sessionizer popup, and Stylix theming
+- `homeModules.scripts` — compatibility export for the shared theme switching commands from `nix-hyprland`
+- `homeModules.shell` — shell configuration with Zsh, Nushell, Starship prompt, Atuin unified shell history, and keyboard tooling (`vitaly`)
+- `homeModules.stylix` — compatibility export for the shared Stylix Home Manager module from `nix-hyprland`
+- `homeModules.theme` — compatibility export for the shared theme module from `nix-hyprland`
+- `homeModules.ghostty` — Ghostty terminal configuration with 20% transparency (`background-opacity = 0.8`)
+- `homeModules.zellij` — Zellij terminal workspace and session manager with Nushell default shell and centered floating sessionizer popup
 
-This repository is intended for reusable Home Manager configuration only.
+Desktop theme definitions, Stylix configuration, wallpapers, and theme switching are owned by `withoutboat/nix-hyprland`; this repository only supplies user-specific theme selection data.\n\nThis repository is intended for reusable Home Manager configuration only.
 Machine-specific system networking and VPN setup should live in `withoutboat/nix-core`.
 
 ## Usage
