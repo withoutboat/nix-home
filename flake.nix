@@ -50,56 +50,18 @@
         home-manager.useGlobalPkgs = false;
       };
 
-      homeModules = {
-        default = import ./modules/default.nix {
-          nixOs = import ./modules/nix-os.nix {
-            inherit
-              homeNixpkgsModule
-              sops-nix
-              nix-hyprland
-              nix-ks3-infra
-              nix-neovim
-              projectsModule
-              vialDaemonModule
-              ;
-          };
+      homeModules.default = import ./modules/default.nix {
+        nixOs = import ./modules/nix-os.nix {
+          inherit
+            homeNixpkgsModule
+            sops-nix
+            nix-hyprland
+            nix-ks3-infra
+            nix-neovim
+            projectsModule
+            vialDaemonModule
+            ;
         };
-
-        ks3 = {
-          imports = [
-            nix-ks3-infra.homeManagerModules.default
-            ./modules/ks3.nix
-          ];
-        };
-
-        neovim = {
-          imports = [
-            nix-neovim.homeManagerModules.default
-            ./modules/neovim.nix
-          ];
-        };
-
-        projects = {
-          imports = [ projectsModule ];
-        };
-
-        shell = { imports = [ ./modules/shell.nix ]; };
-        config = { imports = [ ./modules/config.nix ]; };
-        sops = {
-          imports = [
-            sops-nix.homeManagerModules.sops
-            ./modules/sops.nix
-          ];
-        };
-        ssh = { imports = [ ./modules/ssh.nix ]; };
-        zellij = { imports = [ ./modules/zellij ]; };
-        apps = { imports = [ ./modules/apps.nix ]; };
-        yubikey = { imports = [ ./modules/yubikey.nix ]; };
-        ghostty = { imports = [ ./modules/ghostty.nix ]; };
-        go = { imports = [ ./modules/go.nix ]; };
-        rust = { imports = [ ./modules/rust.nix ]; };
-        nodejs = { imports = [ ./modules/nodejs.nix ]; };
-        vial-daemon = { imports = [ vialDaemonModule ]; };
       };
     };
 }
