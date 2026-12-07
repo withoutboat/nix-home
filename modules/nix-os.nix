@@ -1,5 +1,5 @@
-{ pkgs, homeNixpkgsModule, sops-nix, nix-hyprland, nix-ks3-infra, nix-neovim, projectsModule, vialDaemonModule, nix-bin }:
-{ username, ... }:
+{ homeNixpkgsModule, sops-nix, nix-hyprland, nix-ks3-infra, nix-neovim, projectsModule, vialDaemonModule, nix-bin }:
+{ pkgs, username, ... }:
 {
   imports = [
     homeNixpkgsModule
