@@ -100,6 +100,6 @@
         rust = { imports = [ ./modules/rust.nix ]; };
         nodejs = { imports = [ ./modules/nodejs.nix ]; };
         vial-daemon = { imports = [ vialDaemonModule ]; };
-      };;
+      };
     };
 }
