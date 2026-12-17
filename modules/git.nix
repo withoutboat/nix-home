@@ -3,9 +3,11 @@
 {
   programs.git = {
     enable = true;
-    userName = "Vladimir Markov";
-    userEmail = "49807858+withoutboat@users.noreply.github.com";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "Vladimir Markov";
+        email = "49807858+withoutboat@users.noreply.github.com";
+      };
       init.defaultBranch = "main";
     };
   };
