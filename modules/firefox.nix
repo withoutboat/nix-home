@@ -20,6 +20,7 @@
         "datareporting.healthreport.uploadEnabled" = false; # disable telemetry
         "privacy.trackingprotection.enabled" = true;
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+        "network.proxy.type" = 0; # proxychains in firefox-proxy handles AWG routing
       };
     };
   };
