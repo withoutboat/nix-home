@@ -10,9 +10,11 @@
     ./config.nix
     ./firefox.nix
     ./apps.nix
+    ./proxy.nix
     ./yubikey.nix
     ./ks3.nix
     ./neovim.nix
+    ./projects.nix
     projectsModule
     ./shell.nix
     ./sops.nix
