@@ -90,6 +90,18 @@ lib.mkMerge [
         ignoreSpace = true;
       };
       initContent = ''
+        # Refresh proxy environment for every new interactive shell.
+        if ${pkgs.systemd}/bin/systemctl is-active --quiet awg-wireproxy.service; then
+          export ALL_PROXY="socks5h://127.0.0.1:25344"
+          export all_proxy="socks5h://127.0.0.1:25344"
+          export HTTP_PROXY="socks5h://127.0.0.1:25344"
+          export http_proxy="socks5h://127.0.0.1:25344"
+          export HTTPS_PROXY="socks5h://127.0.0.1:25344"
+          export https_proxy="socks5h://127.0.0.1:25344"
+        else
+          unset ALL_PROXY all_proxy HTTP_PROXY http_proxy HTTPS_PROXY https_proxy
+        fi
+
         bindkey -s '^f' 'zellij-sessionizer\n'
 
         # Vi mode
@@ -124,6 +136,23 @@ lib.mkMerge [
         };
       };
       extraConfig = ''
+        # Refresh proxy environment for every new Nushell.
+        if (^/run/current-system/sw/bin/systemctl is-active --quiet awg-wireproxy.service) {
+          $env.ALL_PROXY = "socks5h://127.0.0.1:25344"
+          $env.all_proxy = "socks5h://127.0.0.1:25344"
+          $env.HTTP_PROXY = "socks5h://127.0.0.1:25344"
+          $env.http_proxy = "socks5h://127.0.0.1:25344"
+          $env.HTTPS_PROXY = "socks5h://127.0.0.1:25344"
+          $env.https_proxy = "socks5h://127.0.0.1:25344"
+        } else {
+          hide-env ALL_PROXY
+          hide-env all_proxy
+          hide-env HTTP_PROXY
+          hide-env http_proxy
+          hide-env HTTPS_PROXY
+          hide-env https_proxy
+        }
+
         $env.config.keybindings = ($env.config | get -o keybindings | default [] | append [
           {
             name: open_editor_alt_e
