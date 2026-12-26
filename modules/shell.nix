@@ -157,8 +157,8 @@ lib.mkMerge [
 
     programs.starship = {
       enable = lib.mkDefault true;
-      enableZshIntegration = true;
-      enableNushellIntegration = true;
+      enableZshIntegration = lib.mkDefault true;
+      enableNushellIntegration = lib.mkDefault true;
       settings = {
         command_timeout = 2000;
       };
