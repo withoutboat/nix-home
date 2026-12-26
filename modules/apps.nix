@@ -3,14 +3,6 @@
 let
   version = "1.1.19";
 
-  proxychainsConfig = pkgs.writeText "proxychains.conf" ''
-    strict_chain
-    proxy_dns
-
-    [ProxyList]
-    socks5 127.0.0.1 25344
-  '';
-
   github-copilot-desktop-unwrapped = pkgs.appimageTools.wrapType2 {
     pname = "github-copilot-unwrapped";
     inherit version;
@@ -77,27 +69,27 @@ let
   };
 
   firefox-proxy = pkgs.writeShellScriptBin "firefox-proxy" ''
-    exec ${pkgs.firefox}/bin/firefox "$@"
+    exec awg-proxy-launch proxychains ${pkgs.firefox}/bin/firefox "$@"
   '';
 
   slack-proxy = pkgs.writeShellScriptBin "slack-proxy" ''
-    exec ${pkgs.slack}/bin/slack --proxy-server=socks5://127.0.0.1:25344 "$@"
+    exec awg-proxy-launch chromium ${pkgs.slack}/bin/slack "$@"
   '';
 
   telegram-proxy = pkgs.writeShellScriptBin "telegram-proxy" ''
-    exec ${pkgs.proxychains-ng}/bin/proxychains4 -q -f ${proxychainsConfig} ${pkgs.telegram-desktop}/bin/telegram-desktop "$@"
+    exec awg-proxy-launch proxychains ${pkgs.telegram-desktop}/bin/telegram-desktop "$@"
   '';
 
   zoom-proxy = pkgs.writeShellScriptBin "zoom-proxy" ''
-    exec ${pkgs.proxychains-ng}/bin/proxychains4 -q -f ${proxychainsConfig} ${pkgs.zoom-us}/bin/zoom "$@"
+    exec awg-proxy-launch proxychains ${pkgs.zoom-us}/bin/zoom "$@"
   '';
 
   chromium-proxy = pkgs.writeShellScriptBin "chromium-proxy" ''
-    exec ${pkgs.chromium}/bin/chromium --proxy-server=socks5://127.0.0.1:25344 "$@"
+    exec awg-proxy-launch chromium ${pkgs.chromium}/bin/chromium "$@"
   '';
 
   github-copilot-proxy = pkgs.writeShellScriptBin "github-copilot-proxy" ''
-    exec ${pkgs.proxychains-ng}/bin/proxychains4 -q -f ${proxychainsConfig} ${github-copilot-desktop}/bin/github-copilot "$@"
+    exec awg-proxy-launch proxychains ${github-copilot-desktop}/bin/github-copilot "$@"
   '';
 in
 {
