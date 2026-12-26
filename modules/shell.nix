@@ -145,8 +145,8 @@ lib.mkMerge [
 
     programs.atuin = {
       enable = lib.mkDefault true;
-      enableZshIntegration = true;
-      enableNushellIntegration = true;
+      enableZshIntegration = lib.mkDefault true;
+      enableNushellIntegration = lib.mkDefault true;
       settings = {
         auto_sync = false;
         search_mode = "fuzzy";
