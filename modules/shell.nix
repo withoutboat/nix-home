@@ -76,17 +76,6 @@ lib.mkMerge [
       pkgs.shell-gpt
     ];
 
-    home.sessionVariables = {
-      ALL_PROXY = "socks5h://127.0.0.1:25344";
-      all_proxy = "socks5h://127.0.0.1:25344";
-      HTTP_PROXY = "socks5h://127.0.0.1:25344";
-      HTTPS_PROXY = "socks5h://127.0.0.1:25344";
-      http_proxy = "socks5h://127.0.0.1:25344";
-      https_proxy = "socks5h://127.0.0.1:25344";
-      NO_PROXY = "localhost,127.0.0.1,::1";
-      no_proxy = "localhost,127.0.0.1,::1";
-    };
-
     programs.zsh = {
       enable = lib.mkDefault true;
       enableCompletion = lib.mkDefault true;
@@ -156,8 +145,8 @@ lib.mkMerge [
 
     programs.atuin = {
       enable = lib.mkDefault true;
-      enableZshIntegration = lib.mkDefault true;
-      enableNushellIntegration = lib.mkDefault true;
+      enableZshIntegration = true;
+      enableNushellIntegration = true;
       settings = {
         auto_sync = false;
         search_mode = "fuzzy";
@@ -168,8 +157,8 @@ lib.mkMerge [
 
     programs.starship = {
       enable = lib.mkDefault true;
-      enableZshIntegration = lib.mkDefault true;
-      enableNushellIntegration = lib.mkDefault true;
+      enableZshIntegration = true;
+      enableNushellIntegration = true;
       settings = {
         command_timeout = 2000;
       };
